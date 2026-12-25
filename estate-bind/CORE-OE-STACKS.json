@@ -1,0 +1,146 @@
+{
+  "object": "ECXIOSX-REPO-CORE-OE-STACKS",
+  "ts": "2026-12-25T14:26:01Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-ECXIOSX-REPO-WIRE-20261225",
+  "substrate_repo": "https://github.com/energycapitalx0/ecxiosx",
+  "substrate_local": "/opt/data/github-energycapitalx0/ecxiosx",
+  "ecxibot_repo_local": "/opt/data/github-energycapitalx0/ECXIBOT",
+  "prior_plane": "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-WIRE-20261225",
+  "law": "additive only \u2014 wire into ecxiosx estate-bind + oe/core; do not modify Daylight upstream release paths",
+  "stacks": [
+    {
+      "id": "traefik",
+      "role": "edge_ingress_tls",
+      "tier": "edge",
+      "boot_order": 10,
+      "compose_project": "traefik",
+      "workdir": "/docker/traefik",
+      "compose_file": "/docker/traefik/docker-compose.yml",
+      "containers": [
+        "traefik-traefik-1"
+      ],
+      "ecxiosx_surface": "edge",
+      "ecxibot_surface": "runtime_edge",
+      "oe_class": "CORE",
+      "live_running_expected": [
+        "traefik-traefik-1"
+      ]
+    },
+    {
+      "id": "authentik-lqhe",
+      "role": "identity_sso",
+      "tier": "auth",
+      "boot_order": 20,
+      "compose_project": "authentik-lqhe",
+      "workdir": "/docker/authentik-lqhe",
+      "compose_file": "/docker/authentik-lqhe/docker-compose.yml",
+      "containers": [
+        "authentik-lqhe-postgresql-1",
+        "authentik-lqhe-redis-1",
+        "authentik-lqhe-authentik-worker-1",
+        "authentik-lqhe-authentik-server-1"
+      ],
+      "ecxiosx_surface": "identity",
+      "ecxibot_surface": "runtime_identity",
+      "oe_class": "CORE",
+      "live_running_expected": [
+        "authentik-lqhe-postgresql-1",
+        "authentik-lqhe-redis-1",
+        "authentik-lqhe-authentik-worker-1",
+        "authentik-lqhe-authentik-server-1"
+      ]
+    },
+    {
+      "id": "globexdata-appstack",
+      "role": "content_cms",
+      "tier": "apps",
+      "boot_order": 30,
+      "compose_project": "globexdata-appstack",
+      "workdir": "/srv/globexdata-appstack",
+      "compose_file": "/srv/globexdata-appstack/docker-compose.yml",
+      "containers": [
+        "globexdata-appstack-db-1",
+        "globexdata-appstack-wp-1"
+      ],
+      "ecxiosx_surface": "content",
+      "ecxibot_surface": "runtime_content",
+      "oe_class": "CORE",
+      "live_running_expected": [
+        "globexdata-appstack-db-1",
+        "globexdata-appstack-wp-1"
+      ]
+    },
+    {
+      "id": "perplexica-xlet",
+      "role": "research_rag_ui",
+      "tier": "apps",
+      "boot_order": 40,
+      "compose_project": "perplexica-xlet",
+      "workdir": "/docker/perplexica-xlet",
+      "compose_file": "/docker/perplexica-xlet/docker-compose.yml",
+      "containers": [
+        "perplexica-xlet-tinyauth-1",
+        "perplexica-xlet-perplexica-1"
+      ],
+      "ecxiosx_surface": "research",
+      "ecxibot_surface": "runtime_research",
+      "oe_class": "CORE",
+      "live_running_expected": [
+        "perplexica-xlet-tinyauth-1",
+        "perplexica-xlet-perplexica-1"
+      ]
+    }
+  ],
+  "boot_order": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "all_core_up": true,
+  "live_probe": {
+    "host": "bigbro",
+    "lines": [
+      "traefik-traefik-1 Up 11 hours",
+      "perplexica-xlet-perplexica-1 Up 11 hours",
+      "perplexica-xlet-tinyauth-1 Up 11 hours (healthy)",
+      "globexdata-appstack-wp-1 Up 11 hours",
+      "globexdata-appstack-db-1 Up 11 hours",
+      "authentik-lqhe-authentik-server-1 Up 11 hours (healthy)",
+      "authentik-lqhe-authentik-worker-1 Up 11 hours (healthy)",
+      "authentik-lqhe-postgresql-1 Up 11 hours (healthy)",
+      "authentik-lqhe-redis-1 Up 11 hours (healthy)",
+      "globexdata-mirror Up 11 hours"
+    ],
+    "running": [
+      "authentik-lqhe-authentik-server-1",
+      "authentik-lqhe-authentik-worker-1",
+      "authentik-lqhe-postgresql-1",
+      "authentik-lqhe-redis-1",
+      "globexdata-appstack-db-1",
+      "globexdata-appstack-wp-1",
+      "globexdata-mirror",
+      "perplexica-xlet-perplexica-1",
+      "perplexica-xlet-tinyauth-1",
+      "traefik-traefik-1"
+    ]
+  },
+  "daylight_bind": {
+    "note": "ecxiosx repo is Daylight GNU/Linux 5 substrate of record for ECXIOSX OE",
+    "paths_untouched": [
+      "website",
+      "website-src",
+      "live",
+      "release",
+      "packaging",
+      "src"
+    ],
+    "additive_paths": [
+      "estate-bind/",
+      "oe/core/",
+      "scripts/ecxiosx-core-oe-*.sh",
+      "tests/test_core_oe_wire.py"
+    ]
+  },
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

@@ -1,0 +1,19 @@
+{
+  "name": "ECXIOSX",
+  "version": "20261225-ecxiosx-repo-core-oe",
+  "substrate": "energycapitalx0/ecxiosx",
+  "core_oe_required": true,
+  "core_oe_stacks": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "extends_prior": [
+    "PRODUCTIZATION-ECXIOSX-OE-BUILD-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-WIRE-20261225"
+  ],
+  "live_runtime": true,
+  "draft_only": false,
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}
