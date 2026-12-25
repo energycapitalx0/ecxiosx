@@ -1,0 +1,21 @@
+# ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225
+# generated 2026-12-25T14:58:27Z
+name: ecxiosx-dualuse-a2a-osint-los-hud
+mo: THIRE-CONTROLLER-360
+identity: "ECXII == VPS-LONW"
+cap_suppress: true
+hud_gateway:
+  code: LIVE
+  command: "hud gateway"
+dualuse_a2a:
+  protocol: a2a/1.0
+  modes: [dry-run, live-observe]
+  controller_key: thire-controller-20261013
+osint_classes:
+  - ecxi-osint-intel-intake
+  - ecxi-osint-tech-dash
+  - ecxi-osint-bugbounty-ledgers
+los_oe:
+  doc_id: ECXI-LOS-ENDPOINTS-2026-10-18
+  live_code: LIVE
+attribution: "POWERED BY ECXI · MANAGED BY ENERGY CAPITAL LLC"
