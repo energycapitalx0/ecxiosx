@@ -15,4 +15,4 @@ leadership: CHRIS=CHAIRMAN / MELODIE=GOVERNESS
 - handbook authority: observe → recommend → approve → execute
 
 ## last wave
-- WAVE-0009 @ 2026-12-25T16:18:37Z core_json=22 live_all_core_up=True suite=PASS
+- WAVE-0010 @ 2026-12-25T16:24:37Z core_json=22 live_all_core_up=True suite=PASS
