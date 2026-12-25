@@ -1,38 +1,37 @@
 {
   "object": "HANDBOOK-SECURITY-LANES-BIND",
-  "ts": "2026-12-25T15:14:44Z",
-  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+  "ts": "2026-12-25T15:40:33Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-GUIDE-CONTINUE-S7L-20261225",
+  "default": "draft_only",
+  "execute_status": 403,
   "lanes": {
     "ACTIVEVULN": {
-      "default": "draft_only",
       "live_fire": false,
-      "note": "SIM/draft; nuclei recall only"
+      "engine": "SIM/draft-only"
     },
     "ACTIVEAI": {
-      "default": "draft_only",
       "live_orders": false,
-      "hitl": true
+      "hitl_default": true
     },
     "ACTIVEDEFENSE": {
-      "default": "draft_only",
       "live_broadcast": false,
-      "claims_gate": true
+      "claims_gate": true,
+      "rag_refuses_sell": true
     },
     "Thire": {
-      "default": "draft_only",
-      "execute": "refuse without HITL",
-      "allow_intrusive": false
+      "execute_requires_hitl": true,
+      "allow_intrusive_extra": true
     },
     "Sekur-Cipher": {
-      "repo_status_note": "validate gateway/contracts before runtime claims"
-    },
-    "ECXIBOT": {
-      "status": "BUILD_STARTED",
-      "live_dispatch": false,
-      "big_display": "read_only"
+      "validate_before_rely": true
     }
   },
-  "portal_law": "portal presence is not live scanner/response evidence",
-  "lanes_api": "execute attempts \u2192 403 when draft/HITL; dry-run body execute=false",
+  "orthogonals_security_v12": {
+    "bound": true,
+    "digest": "7c53dac58e05a4a08c0ec285fe2296096ce263a222a68cd3819d5af3d88dd194",
+    "target": "ECXI-Enterprise-2027/orthogonals",
+    "draft_only": true,
+    "live_dispatch": false
+  },
   "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
 }

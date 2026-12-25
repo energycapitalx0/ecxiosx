@@ -1,7 +1,8 @@
 {
   "object": "HANDBOOK-AUTHORITY-MODEL",
-  "ts": "2026-12-25T15:14:44Z",
-  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+  "ts": "2026-12-25T15:40:33Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-GUIDE-CONTINUE-S7L-20261225",
+  "stage": "S7l",
   "invariant": {
     "observe": true,
     "recommend": true,
@@ -9,107 +10,53 @@
     "execution": "authorized_command_surface_only",
     "law": "Do not treat executive title, portal page, product register, or generated receipt as execution grant"
   },
-  "planes": [
-    {
-      "id": "ECXI-COMMAND",
-      "path": "ecxi-command/",
-      "authority": "command",
+  "planes": {
+    "ECXI-COMMAND": {
       "host_of_record": "BIGSIS",
-      "impl_boundary": "issue() builds receipt only \u2014 no execute/persist/YAML grant enforce"
+      "authority": "command",
+      "issue": "receipt_only"
     },
-    {
-      "id": "ECXI-EXECUTIVE-COMMAND",
-      "path": "ecxi-executive-command/",
-      "authority": "bridge",
-      "policy": "observe-by-default; mutate principals ECXIPRES/ECXICEO/ECXICTO only; brief has no side-effect"
-    },
-    {
-      "id": "ORTHOGONALS",
-      "path": "orthogonals/",
-      "authority": "observe_advise_evidence",
-      "policy": "must not silently acquire command authority"
-    },
-    {
-      "id": "ECXI-ENTERPRISE",
-      "path": "PRODUCTIZATION-ECXI-IAAS-ENTERPRISE-RELEASE-20261224/",
-      "role": "OaaS fabric sell/care/ops",
-      "draft_only": true,
-      "live_billing": false
-    },
-    {
-      "id": "ECXI-IAAS",
-      "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/stack/ai/ecxi/io/iaas/",
-      "role": "Digistructure boundary",
-      "draft_only": true,
-      "llmswitch": "OFF"
-    },
-    {
-      "id": "ECXIBOT-CIPHERBOT",
-      "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/app/cipherbot-android/",
-      "status": "BUILD_STARTED",
-      "live_dispatch": false,
-      "big_display": "read_only"
-    },
-    {
-      "id": "SECURITY-LANES",
-      "lanes": [
-        "ACTIVEVULN",
-        "ACTIVEAI",
-        "ACTIVEDEFENSE",
-        "Thire",
-        "Sekur-Cipher"
+    "ECXI-EXECUTIVE-COMMAND": {
+      "policy": "observe-by-default",
+      "default_mutate_principals": [
+        "ECXIPRES",
+        "ECXICEO",
+        "ECXICTO"
       ],
-      "default": "draft_only",
-      "execute": "fail_closed_403"
-    }
-  ],
-  "mutate_principals_default": [
+      "brief": "informational_no_command_side_effect"
+    },
+    "orthogonals": {
+      "role": "observe_advise_evidence",
+      "must_not": "silently_acquire_command_authority",
+      "array": "256-dim hashed-tf-l2-blake2b rating SB/OW/BUY/HOLD no SELL/UW"
+    },
+    "Enterprise": "OaaS fabric sell/care/ops \u2014 not infrastructure operator",
+    "IaaS": "sovereign boundary + Digistructure allowlist + schema-checked output",
+    "ECXIBOT/Cipherbot": "Android controller scaffold + read-only Big Display",
+    "security": "ACTIVEVULN ACTIVEAI ACTIVEDEFENSE Thire Sekur \u2014 draft_only fail-closed execute"
+  },
+  "seat_n": 26,
+  "mutate_principals": [
     "ECXIPRES",
     "ECXICEO",
     "ECXICTO"
   ],
-  "seat_n": 26,
-  "seat_codes": [
-    "ECXIPRES",
-    "ECXICEO",
-    "ECXICTO",
-    "ECXICOO",
-    "ECXICFO",
-    "ECXICISO",
-    "ECXICAIO",
-    "ECXIVP",
-    "ECXIPMX",
-    "ECXIDIR",
-    "ECXIBUSM",
-    "ECXIENGR",
-    "ECXIBOARD",
-    "ECXIAI",
-    "ECXISE",
-    "ECXIFE",
-    "ECXIBA",
-    "ECXIRA",
-    "ECXINASX",
-    "ECXII",
-    "ECXICN",
-    "ECXIHR",
-    "ECXIRS",
-    "ECXIQV",
-    "ECXIBD",
-    "ECXICIO"
-  ],
-  "command_smoke": {
-    "health_ok": true,
+  "command_health": {
     "plane": "ECXI-COMMAND",
     "host_of_record": "BIGSIS",
-    "roster_ok": true,
-    "roster_n": 26
+    "ts": "2026-12-25T15:40:34.728450+00:00",
+    "authority": "command",
+    "orthogonal_plane": "orthogonals/",
+    "scripts": [
+      "ECXI-Command.sh",
+      "impl/scripts/"
+    ]
   },
-  "claims_discipline": {
-    "source_exists": "path present in repo",
-    "test_passed": "harness green",
-    "service_deployed": "deployment evidence",
-    "service_live": "runtime health",
-    "law": "four separate claims \u2014 never collapse"
-  },
+  "claims_discipline": [
+    "source_exists",
+    "test_passed",
+    "service_deployed",
+    "service_live"
+  ],
   "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
 }

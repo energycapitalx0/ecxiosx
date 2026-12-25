@@ -1,31 +1,19 @@
 {
   "object": "HANDBOOK-ENTERPRISE-IAAS-BIND",
-  "ts": "2026-12-25T15:14:44Z",
-  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
-  "enterprise": {
-    "role": "OaaS fabric",
+  "ts": "2026-12-25T15:40:33Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-GUIDE-CONTINUE-S7L-20261225",
+  "ai.ecxi.enterprise": {
+    "class": "OaaS",
     "draft_only": true,
-    "live_billing": false,
+    "live_billing": false
+  },
+  "ai.ecxi.iaas": {
+    "class": "Digistructure",
+    "oci_exo": "STUB",
+    "llmswitch": "OFF",
     "mainnet": false
   },
-  "iaas": {
-    "role": "Digistructure boundary",
-    "allowlist_fields": [
-      "device_class",
-      "firmware_version",
-      "event_logs",
-      "network_anomalies",
-      "sbom_hash",
-      "cve_ids",
-      "compliance_framework"
-    ],
-    "llmswitch": "OFF",
-    "offline_stub": "deterministic min(10, 2+1.5*n_event_logs)",
-    "oci_exo": "STUB"
-  },
-  "pres_dashboard": {
-    "status": "REFERENCE-SAVED-NOT-INSTALLED",
-    "installation_claim": "all gates GREEN required"
-  },
+  "pres_dashboard": "REFERENCE-SAVED-NOT-INSTALLED",
+  "person_in_the_loop_on_execution": true,
   "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
 }

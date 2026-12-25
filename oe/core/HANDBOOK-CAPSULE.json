@@ -1,0 +1,74 @@
+{
+  "object": "HANDBOOK-CAPSULE",
+  "ts": "2026-12-25T15:40:33Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-GUIDE-CONTINUE-S7L-20261225",
+  "stage": "S7l",
+  "executive": {
+    "ECXI": "Energycapitalx Infrastructure / ECXII",
+    "operating_planes": [
+      "ECXI-COMMAND",
+      "ECXI-EXECUTIVE-COMMAND",
+      "orthogonals",
+      "Enterprise OaaS",
+      "IaaS Digistructure",
+      "ECXIBOT/Cipherbot",
+      "security productization"
+    ],
+    "core_invariant": "separation of observation, recommendation, approval, and execution"
+  },
+  "consoles": {
+    "command_page": "static explanatory HTML not interactive terminal",
+    "executive_roster_page": "static seat table no grants",
+    "pres_dashboard": "REFERENCE-SAVED-NOT-INSTALLED until all gates GREEN",
+    "apex_portal": "dry-run default; execute rejected draft_only"
+  },
+  "android": {
+    "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/app/cipherbot-android/",
+    "status": "BUILD_STARTED",
+    "lane_a": "controller allowlisted agents fail-closed unknown IDs",
+    "lane_b_big_display": "read_only no gateway client",
+    "live_dispatch": false
+  },
+  "enterprise_iaas": {
+    "draft_only": true,
+    "live_billing": false,
+    "oci_exo": "STUB",
+    "llmswitch": "OFF",
+    "bridge_allowlist": [
+      "device_class",
+      "firmware_version",
+      "event_logs",
+      "network_anomalies",
+      "sbom_hash",
+      "cve_ids",
+      "compliance_framework"
+    ]
+  },
+  "security_lanes": {
+    "default": "draft_only",
+    "execute_http": 403,
+    "lanes": [
+      "ACTIVEVULN",
+      "ACTIVEAI",
+      "ACTIVEDEFENSE",
+      "Thire",
+      "Sekur-Cipher"
+    ],
+    "live_fire": false,
+    "live_broadcast": false
+  },
+  "primary_sources": [
+    "README.md",
+    "ECXII.md",
+    "ECXII.yaml",
+    "ecxi-command/",
+    "ecxi-executive-command/",
+    "orthogonals/",
+    "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/",
+    "PRODUCTIZATION-ECXI-IAAS-ENTERPRISE-RELEASE-20261224/",
+    "ECXI_PRODUCTIZATION/",
+    "ACTIVE/essentials/activedefense/",
+    "sekur-cipher/"
+  ],
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

@@ -1,10 +1,13 @@
 {
-  "object": "HANDBOOK-PRODUCTIZATION-GUIDE-CORE-OE-STACKS",
-  "ts": "2026-12-25T15:14:44Z",
-  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+  "object": "CORE-OE-STACKS",
+  "ts": "2026-12-25T15:40:33Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-GUIDE-CONTINUE-S7L-20261225",
+  "stage": "S7l",
+  "substrate_repo": "https://github.com/energycapitalx0/ecxiosx",
   "context_sources": [
     "ECXI Productization Developer Guide (ECXI_PRODUCTIZATION/DEVELOPER_GUIDE.md)",
-    "ECXI Handbook (planes/authority/consoles/android/enterprise/security)"
+    "ECXI Handbook (planes/authority/consoles/android/enterprise/security)",
+    "ORTHOGONALS security v12 vector productize"
   ],
   "stacks": [
     {
@@ -54,7 +57,8 @@
         "perplexica-xlet-tinyauth-1",
         "perplexica-xlet-perplexica-1"
       ],
-      "handbook_surface": "research_console"
+      "handbook_surface": "research_console",
+      "access_law": "tinyauth loopback-only; Traefik Host/forwardauth is the path"
     }
   ],
   "boot_order": [
@@ -66,16 +70,29 @@
   "all_core_up": true,
   "live_probe": {
     "host": "bigbro",
+    "all_core_up": true,
+    "n_ps": 50,
     "up": {
       "traefik": true,
       "authentik-lqhe": true,
       "globexdata-appstack": true,
       "perplexica-xlet": true
     },
-    "all_core_up": true,
-    "n_ps": 50
+    "names_sample": [
+      "fleet-enokqa-static",
+      "fleet-ecxifr-static",
+      "fleet-digistructure-static",
+      "fleet-aidc-static",
+      "fleet-activeai-static",
+      "fleet-activevuln-static",
+      "fleet-energycapitalx-static",
+      "fleet-eccom-static",
+      "fleet-onpointgen-static",
+      "fleet-qtrustch-static",
+      "fleet-nodeagi-static",
+      "ecxi-ai-static"
+    ]
   },
-  "stage": "S7k",
   "authority_invariant": {
     "observe": true,
     "recommend": true,
@@ -90,12 +107,15 @@
   "cap_suppress": true,
   "draft_only_mutate": true,
   "live_dispatch": false,
+  "companion": {
+    "hermes-webui": "not_in_core_boot_list",
+    "host_map": "32769\u21928787"
+  },
   "law": "additive wire; catalog is navigation not relocation; handbook distinguishes source/test/deployed/live; observe\u2192recommend\u2192approve\u2192execute; command issue=receipt only; security lanes draft_only fail-closed",
   "prior_planes": [
-    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-THIRE-KLOUD-DOCS-PENTEST-WIRE-20261225",
-    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-NON-COLLABS2-REPO-WIRE-20261225",
-    "PRODUCTIZATION-ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
-    "PRODUCTIZATION-ECXI-HANDBOOK-THIRE-FM-ADDITIVE-CONTEXT-20261225"
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+    "PRODUCTIZATION-ORTHOGONALS-SECURITY-V12-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-THIRE-KLOUD-DOCS-PENTEST-WIRE-20261225"
   ],
   "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
 }
