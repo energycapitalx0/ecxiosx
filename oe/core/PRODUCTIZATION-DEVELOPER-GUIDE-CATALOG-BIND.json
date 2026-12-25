@@ -1,0 +1,30 @@
+{
+  "object": "PRODUCTIZATION-DEVELOPER-GUIDE-CATALOG-BIND",
+  "ts": "2026-12-25T15:14:44Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+  "guide_path": "ECXI_PRODUCTIZATION/DEVELOPER_GUIDE.md",
+  "guide_sha256_16": "f69c49b91800766b",
+  "catalog_path": "ECXI_PRODUCTIZATION/",
+  "catalog_law": "navigation layer only \u2014 original paths untouched; no relocate/duplicate archives",
+  "match": "Directory basename contains 'productization' (case-insensitive)",
+  "repository": "energycapitalx0/ECXI",
+  "branches_n": 8,
+  "directories_total_across_branch_snapshots": 796,
+  "enterprise_2027": {
+    "commit_pin": "bfd94e1bb11e61af88cb864629c5aad4bea4b14a",
+    "directories_n": 108
+  },
+  "pr62_commits_of_record": [
+    "30a7f07e",
+    "c2102319",
+    "74333605",
+    "1753dc2d"
+  ],
+  "ci_docker_law": "skip build/publish when root Dockerfile absent",
+  "refresh": [
+    "git fetch origin",
+    "python3 ECXI_PRODUCTIZATION/build_index.py",
+    "git diff -- ECXI_PRODUCTIZATION/"
+  ],
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

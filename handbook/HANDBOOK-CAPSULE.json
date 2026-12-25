@@ -1,0 +1,130 @@
+{
+  "object": "ECXI-HANDBOOK-CAPSULE",
+  "ts": "2026-12-25T15:14:44Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+  "executive": "separation of observation, recommendation, approval, execution",
+  "planes": [
+    "ECXI-COMMAND",
+    "ECXI-EXECUTIVE-COMMAND",
+    "ORTHOGONALS",
+    "ECXI-ENTERPRISE",
+    "ECXI-IAAS",
+    "ECXIBOT-CIPHERBOT",
+    "SECURITY-LANES"
+  ],
+  "command_cli": [
+    "health",
+    "apex",
+    "issue(receipt-only)"
+  ],
+  "executive_cli": [
+    "roster",
+    "authority",
+    "brief(no-side-effect)"
+  ],
+  "consoles": [
+    "static command HTML",
+    "static executive HTML",
+    "PRES dashboard NOT installed",
+    "apex portal dry-run"
+  ],
+  "android": {
+    "object": "HANDBOOK-ECXIBOT-ANDROID-BIND",
+    "ts": "2026-12-25T15:14:44Z",
+    "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+    "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/app/cipherbot-android/",
+    "status": "BUILD_STARTED",
+    "lane_a_controller": {
+      "allowlist_agents": [
+        "gidget2",
+        "gidget3",
+        "tr3",
+        "cipherbot",
+        "bigsis-khanum",
+        "thire",
+        "lilsis-c"
+      ],
+      "dispatch": "/v1/agent/dispatch",
+      "unknown_agent": "fail_closed",
+      "cleartext": false,
+      "live_dispatch": false
+    },
+    "lane_b_big_display": {
+      "mode": "read_only",
+      "no_gateway_client": true,
+      "ticker": "unwired_until_proven"
+    },
+    "dual_name": "ecxibots//cipherbots",
+    "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+  },
+  "enterprise_iaas": {
+    "object": "HANDBOOK-ENTERPRISE-IAAS-BIND",
+    "ts": "2026-12-25T15:14:44Z",
+    "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+    "enterprise": {
+      "role": "OaaS fabric",
+      "draft_only": true,
+      "live_billing": false,
+      "mainnet": false
+    },
+    "iaas": {
+      "role": "Digistructure boundary",
+      "allowlist_fields": [
+        "device_class",
+        "firmware_version",
+        "event_logs",
+        "network_anomalies",
+        "sbom_hash",
+        "cve_ids",
+        "compliance_framework"
+      ],
+      "llmswitch": "OFF",
+      "offline_stub": "deterministic min(10, 2+1.5*n_event_logs)",
+      "oci_exo": "STUB"
+    },
+    "pres_dashboard": {
+      "status": "REFERENCE-SAVED-NOT-INSTALLED",
+      "installation_claim": "all gates GREEN required"
+    },
+    "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+  },
+  "security": {
+    "object": "HANDBOOK-SECURITY-LANES-BIND",
+    "ts": "2026-12-25T15:14:44Z",
+    "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+    "lanes": {
+      "ACTIVEVULN": {
+        "default": "draft_only",
+        "live_fire": false,
+        "note": "SIM/draft; nuclei recall only"
+      },
+      "ACTIVEAI": {
+        "default": "draft_only",
+        "live_orders": false,
+        "hitl": true
+      },
+      "ACTIVEDEFENSE": {
+        "default": "draft_only",
+        "live_broadcast": false,
+        "claims_gate": true
+      },
+      "Thire": {
+        "default": "draft_only",
+        "execute": "refuse without HITL",
+        "allow_intrusive": false
+      },
+      "Sekur-Cipher": {
+        "repo_status_note": "validate gateway/contracts before runtime claims"
+      },
+      "ECXIBOT": {
+        "status": "BUILD_STARTED",
+        "live_dispatch": false,
+        "big_display": "read_only"
+      }
+    },
+    "portal_law": "portal presence is not live scanner/response evidence",
+    "lanes_api": "execute attempts \u2192 403 when draft/HITL; dry-run body execute=false",
+    "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+  },
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

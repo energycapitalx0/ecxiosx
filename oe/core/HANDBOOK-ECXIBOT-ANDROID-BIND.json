@@ -1,0 +1,29 @@
+{
+  "object": "HANDBOOK-ECXIBOT-ANDROID-BIND",
+  "ts": "2026-12-25T15:14:44Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+  "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/app/cipherbot-android/",
+  "status": "BUILD_STARTED",
+  "lane_a_controller": {
+    "allowlist_agents": [
+      "gidget2",
+      "gidget3",
+      "tr3",
+      "cipherbot",
+      "bigsis-khanum",
+      "thire",
+      "lilsis-c"
+    ],
+    "dispatch": "/v1/agent/dispatch",
+    "unknown_agent": "fail_closed",
+    "cleartext": false,
+    "live_dispatch": false
+  },
+  "lane_b_big_display": {
+    "mode": "read_only",
+    "no_gateway_client": true,
+    "ticker": "unwired_until_proven"
+  },
+  "dual_name": "ecxibots//cipherbots",
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

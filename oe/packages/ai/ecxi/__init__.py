@@ -1,1 +1,1 @@
-"""ECXI OE packages."""
+"""ECXI."""

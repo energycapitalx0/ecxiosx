@@ -1,0 +1,53 @@
+{
+  "object": "HANDBOOK-PRIMARY-SOURCE-PRESENCE",
+  "ts": "2026-12-25T15:14:44Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+  "paths": {
+    "ecxi-command": {
+      "present": true,
+      "path": "ecxi-command/ecxi_command.py"
+    },
+    "ecxi-executive-command": {
+      "present": true,
+      "path": "ecxi-executive-command/ecxi_executive_command.py"
+    },
+    "seats": {
+      "present": true,
+      "path": "ecxi-executive-command/seats.json"
+    },
+    "enterprise_release": {
+      "present": true,
+      "path": "PRODUCTIZATION-ECXI-IAAS-ENTERPRISE-RELEASE-20261224"
+    },
+    "enterprise_iaas_floor": {
+      "present": true,
+      "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223"
+    },
+    "cipherbot_android": {
+      "present": true,
+      "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/app/cipherbot-android"
+    },
+    "iaas_bridge": {
+      "present": true,
+      "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/stack/ai/ecxi/io/iaas/bridge.py"
+    },
+    "lanes": {
+      "present": true,
+      "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/stack/ai/ecxi/io/productize/lanes.py"
+    },
+    "productization_catalog": {
+      "present": true,
+      "path": "ECXI_PRODUCTIZATION/index.json"
+    },
+    "developer_guide": {
+      "present": true,
+      "path": "ECXI_PRODUCTIZATION/DEVELOPER_GUIDE.md"
+    },
+    "ECXII_md": {
+      "present": true,
+      "path": "ECXII.md"
+    }
+  },
+  "all_required_present": true,
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

@@ -1,0 +1,15 @@
+# ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225 marker only
+name: handbook-guide-core-oe-bind
+x-ecxiosx:
+  role: handbook_productization_guide_core_oe
+  stage: S7k
+services:
+  handbook-guide-core-oe-marker:
+    image: alpine:3.22
+    container_name: handbook-guide-core-oe-marker
+    restart: "no"
+    network_mode: host
+    labels:
+      ecxi.oe.core: "true"
+      ecxi.series: "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225"
+    command: ["/bin/sh","-c","echo HANDBOOK_GUIDE_CORE_OE; sleep 1"]

@@ -1,0 +1,101 @@
+{
+  "object": "HANDBOOK-PRODUCTIZATION-GUIDE-CORE-OE-STACKS",
+  "ts": "2026-12-25T15:14:44Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+  "context_sources": [
+    "ECXI Productization Developer Guide (ECXI_PRODUCTIZATION/DEVELOPER_GUIDE.md)",
+    "ECXI Handbook (planes/authority/consoles/android/enterprise/security)"
+  ],
+  "stacks": [
+    {
+      "id": "traefik",
+      "role": "edge_ingress_tls",
+      "tier": "edge",
+      "boot_order": 10,
+      "oe_class": "CORE",
+      "containers": [
+        "traefik-traefik-1"
+      ],
+      "handbook_surface": "gateway_edge"
+    },
+    {
+      "id": "authentik-lqhe",
+      "role": "identity_sso",
+      "tier": "auth",
+      "boot_order": 20,
+      "oe_class": "CORE",
+      "containers": [
+        "authentik-lqhe-postgresql-1",
+        "authentik-lqhe-redis-1",
+        "authentik-lqhe-authentik-worker-1",
+        "authentik-lqhe-authentik-server-1"
+      ],
+      "handbook_surface": "identity_sso"
+    },
+    {
+      "id": "globexdata-appstack",
+      "role": "content_cms",
+      "tier": "apps",
+      "boot_order": 30,
+      "oe_class": "CORE",
+      "containers": [
+        "globexdata-appstack-db-1",
+        "globexdata-appstack-wp-1"
+      ],
+      "handbook_surface": "content_portal"
+    },
+    {
+      "id": "perplexica-xlet",
+      "role": "research_rag_ui",
+      "tier": "apps",
+      "boot_order": 40,
+      "oe_class": "CORE",
+      "containers": [
+        "perplexica-xlet-tinyauth-1",
+        "perplexica-xlet-perplexica-1"
+      ],
+      "handbook_surface": "research_console"
+    }
+  ],
+  "boot_order": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "all_core_up": true,
+  "live_probe": {
+    "host": "bigbro",
+    "up": {
+      "traefik": true,
+      "authentik-lqhe": true,
+      "globexdata-appstack": true,
+      "perplexica-xlet": true
+    },
+    "all_core_up": true,
+    "n_ps": 50
+  },
+  "stage": "S7k",
+  "authority_invariant": {
+    "observe": true,
+    "recommend": true,
+    "approval": "human_explicit_grant",
+    "execution": "authorized_command_surface_only",
+    "law": "Do not treat executive title, portal page, product register, or generated receipt as execution grant"
+  },
+  "catalog_dirs_enterprise": 108,
+  "catalog_dirs_total_snapshots": 796,
+  "seat_n": 26,
+  "hud_gateway_code": "LIVE",
+  "cap_suppress": true,
+  "draft_only_mutate": true,
+  "live_dispatch": false,
+  "law": "additive wire; catalog is navigation not relocation; handbook distinguishes source/test/deployed/live; observe\u2192recommend\u2192approve\u2192execute; command issue=receipt only; security lanes draft_only fail-closed",
+  "prior_planes": [
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-THIRE-KLOUD-DOCS-PENTEST-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-NON-COLLABS2-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-DUALUSE-A2A-OSINT-LOS-THIRE360-LIVE-HUD-20261225",
+    "PRODUCTIZATION-ECXI-HANDBOOK-THIRE-FM-ADDITIVE-CONTEXT-20261225"
+  ],
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

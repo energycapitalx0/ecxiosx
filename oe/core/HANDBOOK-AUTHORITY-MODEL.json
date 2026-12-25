@@ -1,0 +1,115 @@
+{
+  "object": "HANDBOOK-AUTHORITY-MODEL",
+  "ts": "2026-12-25T15:14:44Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-WIRE-20261225",
+  "invariant": {
+    "observe": true,
+    "recommend": true,
+    "approval": "human_explicit_grant",
+    "execution": "authorized_command_surface_only",
+    "law": "Do not treat executive title, portal page, product register, or generated receipt as execution grant"
+  },
+  "planes": [
+    {
+      "id": "ECXI-COMMAND",
+      "path": "ecxi-command/",
+      "authority": "command",
+      "host_of_record": "BIGSIS",
+      "impl_boundary": "issue() builds receipt only \u2014 no execute/persist/YAML grant enforce"
+    },
+    {
+      "id": "ECXI-EXECUTIVE-COMMAND",
+      "path": "ecxi-executive-command/",
+      "authority": "bridge",
+      "policy": "observe-by-default; mutate principals ECXIPRES/ECXICEO/ECXICTO only; brief has no side-effect"
+    },
+    {
+      "id": "ORTHOGONALS",
+      "path": "orthogonals/",
+      "authority": "observe_advise_evidence",
+      "policy": "must not silently acquire command authority"
+    },
+    {
+      "id": "ECXI-ENTERPRISE",
+      "path": "PRODUCTIZATION-ECXI-IAAS-ENTERPRISE-RELEASE-20261224/",
+      "role": "OaaS fabric sell/care/ops",
+      "draft_only": true,
+      "live_billing": false
+    },
+    {
+      "id": "ECXI-IAAS",
+      "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/stack/ai/ecxi/io/iaas/",
+      "role": "Digistructure boundary",
+      "draft_only": true,
+      "llmswitch": "OFF"
+    },
+    {
+      "id": "ECXIBOT-CIPHERBOT",
+      "path": "PRODUCTIZATION-ENTERPRISE-IAAS-20261223/app/cipherbot-android/",
+      "status": "BUILD_STARTED",
+      "live_dispatch": false,
+      "big_display": "read_only"
+    },
+    {
+      "id": "SECURITY-LANES",
+      "lanes": [
+        "ACTIVEVULN",
+        "ACTIVEAI",
+        "ACTIVEDEFENSE",
+        "Thire",
+        "Sekur-Cipher"
+      ],
+      "default": "draft_only",
+      "execute": "fail_closed_403"
+    }
+  ],
+  "mutate_principals_default": [
+    "ECXIPRES",
+    "ECXICEO",
+    "ECXICTO"
+  ],
+  "seat_n": 26,
+  "seat_codes": [
+    "ECXIPRES",
+    "ECXICEO",
+    "ECXICTO",
+    "ECXICOO",
+    "ECXICFO",
+    "ECXICISO",
+    "ECXICAIO",
+    "ECXIVP",
+    "ECXIPMX",
+    "ECXIDIR",
+    "ECXIBUSM",
+    "ECXIENGR",
+    "ECXIBOARD",
+    "ECXIAI",
+    "ECXISE",
+    "ECXIFE",
+    "ECXIBA",
+    "ECXIRA",
+    "ECXINASX",
+    "ECXII",
+    "ECXICN",
+    "ECXIHR",
+    "ECXIRS",
+    "ECXIQV",
+    "ECXIBD",
+    "ECXICIO"
+  ],
+  "command_smoke": {
+    "health_ok": true,
+    "plane": "ECXI-COMMAND",
+    "host_of_record": "BIGSIS",
+    "roster_ok": true,
+    "roster_n": 26
+  },
+  "claims_discipline": {
+    "source_exists": "path present in repo",
+    "test_passed": "harness green",
+    "service_deployed": "deployment evidence",
+    "service_live": "runtime health",
+    "law": "four separate claims \u2014 never collapse"
+  },
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}
