@@ -1,0 +1,17 @@
+{
+  "wave": 10,
+  "ts": "2026-12-25T16:24:37Z",
+  "status": "PUSHED_OK",
+  "head": "a394c3cac80b1f7429b343dc007e7b0e5fd1a137",
+  "remote_head": "a394c3cac80b1f7429b343dc007e7b0e5fd1a137",
+  "parity": true,
+  "repo": "https://github.com/energycapitalx0/ecxiosx",
+  "branch": "master",
+  "workdir": "/opt/data/github-energycapitalx0/ecxiosx",
+  "dest": "oe/longitudinal-operating-environment/",
+  "product": "Operating Environment",
+  "suite": "PASS",
+  "live_all_core_up": true,
+  "period_s": 360,
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

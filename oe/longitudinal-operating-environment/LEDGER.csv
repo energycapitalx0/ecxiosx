@@ -9,3 +9,4 @@ wave,ts,core_json_n,suite,all_core_up_live,all_core_up_reg,core_sha16,head
 8,2026-12-25T16:10:37Z,22,PASS,True,True,f6756a399f2a3ea6,57afd62d9c7a
 9,2026-12-25T16:18:37Z,22,PASS,True,True,f6756a399f2a3ea6,99e271f55f10
 10,2026-12-25T16:24:37Z,22,PASS,True,True,f6756a399f2a3ea6,1d013bb7b3b9
+11,2026-12-25T16:32:37Z,22,PASS,True,True,f6756a399f2a3ea6,a394c3cac80b
