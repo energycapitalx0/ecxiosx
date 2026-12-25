@@ -75,6 +75,49 @@
       "panel_in_gb": 11.64,
       "panel_out_gb": 2.82,
       "compose": "/docker/hermes-webui-ewej/docker-compose.yml"
+    },
+    {
+      "id": "authentik-lqhe-server",
+      "container": "authentik-lqhe-authentik-server-1",
+      "container_id": "41eace658564",
+      "stack": "authentik-lqhe",
+      "oe_class": "CORE",
+      "bind": "0.0.0.0:32770->9000/tcp",
+      "urls": {
+        "host_root": "http://189.105.39.41:32770/",
+        "host_auth_flow": "http://189.105.39.41:32770/if/flow/default-authentication-flow/?next=%2F",
+        "host_ready": "http://189.105.39.41:32770/-/health/ready/",
+        "host_live": "http://189.105.39.41:32770/-/health/live/",
+        "host_api": "http://189.105.39.41:32770/api/v3/",
+        "loopback_root": "http://127.0.0.1:32770/",
+        "loopback_auth_flow": "http://127.0.0.1:32770/if/flow/default-authentication-flow/?next=%2F",
+        "loopback_ready": "http://127.0.0.1:32770/-/health/ready/",
+        "traefik_host": "https://authentik-lqhe.srv2214006.hstgr.cloud"
+      },
+      "panel_ram_mb": 497.2
+    },
+    {
+      "id": "authentik-lqhe-worker",
+      "container": "authentik-lqhe-authentik-worker-1",
+      "container_id": "9254cdae72f8",
+      "stack": "authentik-lqhe",
+      "oe_class": "CORE",
+      "panel_ram_mb": 365.8
+    },
+    {
+      "id": "authentik-lqhe-postgresql",
+      "container": "authentik-lqhe-postgresql-1",
+      "container_id": "8c19849ecee3",
+      "stack": "authentik-lqhe",
+      "oe_class": "CORE",
+      "panel_ram_mb": 42.64
+    },
+    {
+      "id": "authentik-lqhe-redis",
+      "container": "authentik-lqhe-redis-1",
+      "container_id": "4afaa62dee02",
+      "stack": "authentik-lqhe",
+      "oe_class": "CORE"
     }
   ],
   "ext": {
@@ -99,5 +142,30 @@
     "webui_32769": 200,
     "globex_wp_8090": 200,
     "authentik_32770": 200
+  },
+  "authentik_lqhe_refresh_ts": "2026-12-25T14:49:32Z",
+  "authentik_lqhe_checks": {
+    "root": 200,
+    "flow": 200,
+    "api": 200,
+    "ready": 200,
+    "live": 200
+  },
+  "authentik_lqhe_ext": {
+    "host_root": {
+      "url": "http://189.105.39.41:32770/",
+      "http_code": "302",
+      "rc": 0
+    },
+    "host_auth_flow": {
+      "url": "http://189.105.39.41:32770/if/flow/default-authentication-flow/?next=%2F",
+      "http_code": "200",
+      "rc": 0
+    },
+    "host_ready": {
+      "url": "http://189.105.39.41:32770/-/health/ready/",
+      "http_code": "200",
+      "rc": 0
+    }
   }
 }

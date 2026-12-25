@@ -1,0 +1,180 @@
+{
+  "object": "CORE-OE-LIVE-IDENTITY-REFRESH",
+  "ts": "2026-12-25T14:49:32Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-LIVE-AUTHENTIK-LQHE-WIRE-20261225",
+  "focus": "authentik-lqhe",
+  "stacks_core": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "all_core_up": true,
+  "authentik_lqhe": {
+    "object": "CORE-OE-LIVE-AUTHENTIK-LQHE",
+    "ts": "2026-12-25T14:49:32Z",
+    "series": "ECXIOSX-ECXIBOT-CORE-OE-LIVE-AUTHENTIK-LQHE-WIRE-20261225",
+    "host_of_record": "BIGBRO",
+    "host_ip": "189.105.39.41",
+    "stack_id": "authentik-lqhe",
+    "oe_class": "CORE",
+    "role": "identity_sso",
+    "boot_order": 20,
+    "workdir": "/docker/authentik-lqhe",
+    "compose_file": "/docker/authentik-lqhe/docker-compose.yml",
+    "compose_project": "authentik-lqhe",
+    "image_server": "ghcr.io/goauthentik/server:2025.6.4",
+    "containers": [
+      {
+        "name": "authentik-lqhe-authentik-server-1",
+        "id_short": "41eace658564",
+        "role": "authentik_server",
+        "image": "ghcr.io/goauthentik/server:2025.6.4",
+        "publish": "0.0.0.0:32770->9000/tcp",
+        "panel_cpu": "0%",
+        "panel_ram_mb": 497.2,
+        "panel_in_mb": 13.35,
+        "panel_out_mb": 16.59
+      },
+      {
+        "name": "authentik-lqhe-authentik-worker-1",
+        "id_short": "9254cdae72f8",
+        "role": "authentik_worker",
+        "image": "ghcr.io/goauthentik/server:2025.6.4",
+        "publish": null,
+        "panel_cpu": "0%",
+        "panel_ram_mb": 365.8,
+        "panel_in_mb": 27.75,
+        "panel_out_mb": 43.01
+      },
+      {
+        "name": "authentik-lqhe-postgresql-1",
+        "id_short": "8c19849ecee3",
+        "role": "postgresql",
+        "image": "postgres:16",
+        "publish": "5432/tcp internal",
+        "panel_cpu": "0%",
+        "panel_ram_mb": 42.64,
+        "panel_in_mb": 15.45,
+        "panel_out_mb": 10.01
+      },
+      {
+        "name": "authentik-lqhe-redis-1",
+        "id_short": "4afaa62dee02",
+        "role": "redis",
+        "image": "redis:7",
+        "publish": "6379/tcp internal",
+        "panel_cpu": "0%"
+      }
+    ],
+    "container_ids_of_record": {
+      "authentik-lqhe-authentik-server-1": "41eace658564",
+      "authentik-lqhe-authentik-worker-1": "9254cdae72f8",
+      "authentik-lqhe-postgresql-1": "8c19849ecee3",
+      "authentik-lqhe-redis-1": "4afaa62dee02"
+    },
+    "container_ids_match_live": true,
+    "stack_up": true,
+    "all_core_up": true,
+    "core_up": {
+      "traefik": true,
+      "authentik-lqhe": true,
+      "globexdata-appstack": true,
+      "perplexica-xlet": true
+    },
+    "urls": {
+      "host_root": "http://189.105.39.41:32770/",
+      "host_auth_flow": "http://189.105.39.41:32770/if/flow/default-authentication-flow/?next=%2F",
+      "host_ready": "http://189.105.39.41:32770/-/health/ready/",
+      "host_live": "http://189.105.39.41:32770/-/health/live/",
+      "host_api": "http://189.105.39.41:32770/api/v3/",
+      "loopback_root": "http://127.0.0.1:32770/",
+      "loopback_auth_flow": "http://127.0.0.1:32770/if/flow/default-authentication-flow/?next=%2F",
+      "loopback_ready": "http://127.0.0.1:32770/-/health/ready/",
+      "traefik_host": "https://authentik-lqhe.srv2214006.hstgr.cloud"
+    },
+    "live_probe": {
+      "host": "bigbro",
+      "rows": [
+        {
+          "name": "authentik-lqhe-authentik-server-1",
+          "id": "41eace658564",
+          "state": "true healthy",
+          "ports": "{\"9000/tcp\":[{\"HostIp\":\"0.0.0.0\",\"HostPort\":\"32770\"},{\"HostIp\":\"::\",\"HostPort\":\"32770\"}]}"
+        },
+        {
+          "name": "authentik-lqhe-authentik-worker-1",
+          "id": "9254cdae72f8",
+          "state": "true healthy",
+          "ports": "{}"
+        },
+        {
+          "name": "authentik-lqhe-postgresql-1",
+          "id": "8c19849ecee3",
+          "state": "true healthy",
+          "ports": "{\"5432/tcp\":null}"
+        },
+        {
+          "name": "authentik-lqhe-redis-1",
+          "id": "4afaa62dee02",
+          "state": "true healthy",
+          "ports": "{\"6379/tcp\":null}"
+        }
+      ],
+      "id_ok": {
+        "authentik-lqhe-authentik-server-1": true,
+        "authentik-lqhe-authentik-worker-1": true,
+        "authentik-lqhe-postgresql-1": true,
+        "authentik-lqhe-redis-1": true
+      },
+      "checks": {
+        "root": 200,
+        "flow": 200,
+        "api": 200,
+        "ready": 200,
+        "live": 200
+      },
+      "core_up": {
+        "traefik": true,
+        "authentik-lqhe": true,
+        "globexdata-appstack": true,
+        "perplexica-xlet": true
+      }
+    },
+    "external_probe": {
+      "host_root": {
+        "url": "http://189.105.39.41:32770/",
+        "http_code": "302",
+        "rc": 0
+      },
+      "host_auth_flow": {
+        "url": "http://189.105.39.41:32770/if/flow/default-authentication-flow/?next=%2F",
+        "http_code": "200",
+        "rc": 0
+      },
+      "host_ready": {
+        "url": "http://189.105.39.41:32770/-/health/ready/",
+        "http_code": "200",
+        "rc": 0
+      }
+    },
+    "checks_ok": true,
+    "traefik": {
+      "enable": true,
+      "host": "authentik-lqhe.srv2214006.hstgr.cloud",
+      "entrypoints": "websecure",
+      "certresolver": "letsencrypt",
+      "service_port": 9000
+    },
+    "access_law": {
+      "publish": "0.0.0.0:32770->9000/tcp \u2014 public host port IS reachable (unlike perplexica tinyauth loopback-only)",
+      "auth_flow": "http://189.105.39.41:32770/if/flow/default-authentication-flow/?next=%2F is the default login flow of record",
+      "health": "/-/health/ready/ and /-/health/live/ are readiness gates",
+      "traefik": "TLS edge Host(authentik-lqhe.srv2214006.hstgr.cloud)",
+      "no_secrets": "this register holds no authentik credentials or bootstrap tokens"
+    },
+    "prior_live": "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-LIVE-PERPLEXICA-HERMES-WEBUI-WIRE-20261225",
+    "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+  },
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

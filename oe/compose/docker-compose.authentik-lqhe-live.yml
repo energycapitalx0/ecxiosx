@@ -1,0 +1,23 @@
+# ECXIOSX-ECXIBOT-CORE-OE-LIVE-AUTHENTIK-LQHE-WIRE-20261225
+# generated 2026-12-25T14:49:32Z
+name: authentik-lqhe-live-bind
+x-ecxiosx:
+  role: core_identity_live_bind
+  stack: authentik-lqhe
+  publish: '0.0.0.0:32770->9000'
+  containers:
+    - authentik-lqhe-authentik-server-1  # 41eace658564
+    - authentik-lqhe-authentik-worker-1  # 9254cdae72f8
+    - authentik-lqhe-postgresql-1  # 8c19849ecee3
+    - authentik-lqhe-redis-1  # 4afaa62dee02
+services:
+  authentik-lqhe-live-marker:
+    image: alpine:3.22
+    container_name: authentik-lqhe-live-marker
+    restart: "no"
+    network_mode: host
+    labels:
+      ecxi.oe.core: "true"
+      ecxi.oe.stack: authentik-lqhe
+      ecxi.series: "ECXIOSX-ECXIBOT-CORE-OE-LIVE-AUTHENTIK-LQHE-WIRE-20261225"
+    command: ["/bin/sh","-c","echo AUTHENTIK_LQHE_LIVE; sleep 1"]

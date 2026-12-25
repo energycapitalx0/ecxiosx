@@ -46,7 +46,14 @@
         "authentik-lqhe-authentik-server-1"
       ],
       "live_up": true,
-      "publish": "0.0.0.0:32770->9000/tcp"
+      "publish": "0.0.0.0:32770->9000/tcp",
+      "container_ids": {
+        "authentik-lqhe-authentik-server-1": "41eace658564",
+        "authentik-lqhe-authentik-worker-1": "9254cdae72f8",
+        "authentik-lqhe-postgresql-1": "8c19849ecee3",
+        "authentik-lqhe-redis-1": "4afaa62dee02"
+      },
+      "auth_flow": "http://189.105.39.41:32770/if/flow/default-authentication-flow/?next=%2F"
     },
     {
       "id": "globexdata-appstack",
@@ -265,5 +272,51 @@
     "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-GLM-REPO-WIRE-20261225",
     "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXI-HOWTO-REPO-WIRE-20261225"
   ],
-  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC",
+  "authentik_lqhe_live": {
+    "ts": "2026-12-25T14:49:32Z",
+    "series": "ECXIOSX-ECXIBOT-CORE-OE-LIVE-AUTHENTIK-LQHE-WIRE-20261225",
+    "container_ids_of_record": {
+      "authentik-lqhe-authentik-server-1": "41eace658564",
+      "authentik-lqhe-authentik-worker-1": "9254cdae72f8",
+      "authentik-lqhe-postgresql-1": "8c19849ecee3",
+      "authentik-lqhe-redis-1": "4afaa62dee02"
+    },
+    "urls": {
+      "host_root": "http://189.105.39.41:32770/",
+      "host_auth_flow": "http://189.105.39.41:32770/if/flow/default-authentication-flow/?next=%2F",
+      "host_ready": "http://189.105.39.41:32770/-/health/ready/",
+      "host_live": "http://189.105.39.41:32770/-/health/live/",
+      "host_api": "http://189.105.39.41:32770/api/v3/",
+      "loopback_root": "http://127.0.0.1:32770/",
+      "loopback_auth_flow": "http://127.0.0.1:32770/if/flow/default-authentication-flow/?next=%2F",
+      "loopback_ready": "http://127.0.0.1:32770/-/health/ready/",
+      "traefik_host": "https://authentik-lqhe.srv2214006.hstgr.cloud"
+    },
+    "stack_up": true,
+    "checks": {
+      "root": 200,
+      "flow": 200,
+      "api": 200,
+      "ready": 200,
+      "live": 200
+    },
+    "external_probe": {
+      "host_root": {
+        "url": "http://189.105.39.41:32770/",
+        "http_code": "302",
+        "rc": 0
+      },
+      "host_auth_flow": {
+        "url": "http://189.105.39.41:32770/if/flow/default-authentication-flow/?next=%2F",
+        "http_code": "200",
+        "rc": 0
+      },
+      "host_ready": {
+        "url": "http://189.105.39.41:32770/-/health/ready/",
+        "http_code": "200",
+        "rc": 0
+      }
+    }
+  }
 }
