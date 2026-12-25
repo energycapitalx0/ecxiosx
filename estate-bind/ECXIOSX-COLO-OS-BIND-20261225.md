@@ -1,0 +1,5 @@
+# ECXIOSX COLO OS bind (additive)
+Owned OS ECXIOSX for ECXI-COLO (CPU/GPU/ASIC/PI) bound into
+PRODUCTIZATION-ECXIOSX-COLO-OS-OOA-OOD-20261225 on ECXI-Enterprise-2027.
+LILSIS-C substrate · draft_only · no live mutate.
+POWERED BY ECXI · MANAGED BY ENERGY CAPITAL LLC
