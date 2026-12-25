@@ -1,0 +1,120 @@
+{
+  "wave": 6,
+  "ts": "2026-12-25T15:56:37Z",
+  "period_s": 360,
+  "period_bound": "360s \u00b1 60s (scheduler tick)",
+  "product": "Operating Environment",
+  "lane": "ECXIOSX Operating Environment longitudinal productization",
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC",
+  "leadership": "CHRIS=CHAIRMAN / MELODIE=GOVERNESS",
+  "repo": "https://github.com/energycapitalx0/ecxiosx",
+  "branch": "master",
+  "workdir": "/opt/data/github-energycapitalx0/ecxiosx",
+  "dest": "oe/longitudinal-operating-environment/",
+  "owner_order": "repeating longitudinal productization of Operating Environment with periodic push/commit to ecxiosx",
+  "census": {
+    "stacks_object": "CORE-OE-STACKS",
+    "stack_ids": [
+      "traefik",
+      "authentik-lqhe",
+      "globexdata-appstack",
+      "perplexica-xlet"
+    ],
+    "boot_order": [
+      "traefik",
+      "authentik-lqhe",
+      "globexdata-appstack",
+      "perplexica-xlet"
+    ],
+    "all_core_up_register": true,
+    "core_json_n": 22,
+    "core_json": [
+      "AUTHENTIK-LQHE-LIVE.json",
+      "CAP-SUPPRESS.json",
+      "CORE-OE-LIVE-IDENTITY.json",
+      "CORE-OE-LIVE.json",
+      "CORE-OE-STACKS-HANDBOOK-GUIDE.json",
+      "CORE-OE-STACKS-NON-COLLABS2.json",
+      "CORE-OE-STACKS-QTRUST-ECXIOSK-THIRE-CO.json",
+      "CORE-OE-STACKS-THIRE-KLOUD-DOCS.json",
+      "CORE-OE-STACKS.json",
+      "ECXIOSX-LOS-OE.json",
+      "HANDBOOK-AUTHORITY-MODEL.json",
+      "HANDBOOK-CAPSULE.json",
+      "HANDBOOK-ECXIBOT-ANDROID-BIND.json",
+      "HANDBOOK-ENTERPRISE-IAAS-BIND.json",
+      "HANDBOOK-ORTHOGONALS-SECURITY-BIND.json",
+      "HANDBOOK-PRIMARY-SOURCE-PRESENCE.json",
+      "HANDBOOK-SECURITY-LANES-BIND.json",
+      "HUD-GATEWAY-LIVE.json",
+      "PRODUCTIZATION-DEVELOPER-GUIDE-CATALOG-BIND.json",
+      "SUBSTRATES-QTRUST-ECXIOSK-THIRE-CO.json",
+      "UPSTREAM-PENTEST-TREES-WIRE.json",
+      "profile-core-oe.json"
+    ],
+    "core_tree_sha16": "f6756a399f2a3ea6",
+    "estate_bind_n": 30,
+    "estate_bind_sample": [
+      "AUTHENTIK-LQHE-LIVE.json",
+      "CAP-SUPPRESS.json",
+      "COMMAND-PLAN-WAVE.json",
+      "CORE-OE-LIVE.json",
+      "CORE-OE-STACKS-HANDBOOK-GUIDE.json",
+      "CORE-OE-STACKS-NON-COLLABS2.json",
+      "CORE-OE-STACKS.json",
+      "DUALUSE-A2A-AUTOMATION.json",
+      "ECXIBOT-CORE-OE-BIND.json",
+      "ECXIOSX-AVATARS-DUALUSE-BIND-20261225.md",
+      "ECXIOSX-COLO-OS-BIND-20261225.md",
+      "ECXIOSX-CORE-OE-ECXIOSX-REPO-BIND-20261225.md",
+      "ECXIOSX-CORE-OE-HANDBOOK-PRODUCTIZATION-GUIDE-BIND-20261225.md",
+      "ECXIOSX-CORE-OE-LIVE-AUTHENTIK-LQHE-20261225.md",
+      "ECXIOSX-CORE-OE-LIVE-PERPLEXICA-HERMES-WEBUI-20261225.md",
+      "ECXIOSX-DUALUSE-A2A-OSINT-LOS-HUD-WAVE-20261225.md",
+      "ECXIOSX-IAAS-UX-BIND-20261225.md",
+      "ECXIOSX-LOS-OE.json",
+      "ECXIOSX-OE-BUILD-BIND-20261225.md",
+      "HANDBOOK-AUTHORITY-MODEL.json"
+    ],
+    "handbook_present": true,
+    "doctrine_present": true,
+    "verify_script": "/opt/data/github-energycapitalx0/ecxiosx/scripts/handbook-guide-core-oe-verify.py",
+    "ensure_script": "/opt/data/github-energycapitalx0/ecxiosx/scripts/handbook-guide-core-oe-ensure.sh",
+    "suite": "PASS",
+    "suite_ok": true,
+    "external_floors": {
+      "OE-BUILD": "e7c1123f4c272a52",
+      "OE-LIVE-INSTALL": "cb1372552914f534",
+      "HANDBOOK-WIRE": "c7b4128ed6768aa8"
+    },
+    "registers_sha": {
+      "CORE-OE-STACKS": "edc115845ae3306d",
+      "HANDBOOK-AUTHORITY": "c361fa47596c4994",
+      "SECURITY-LANES": "1115b3787911f43a"
+    }
+  },
+  "live_probe": {
+    "ok": true,
+    "up": {
+      "traefik": true,
+      "authentik-lqhe": true,
+      "globexdata-appstack": true,
+      "perplexica-xlet": true
+    },
+    "all_core_up": true,
+    "n_ps": 50
+  },
+  "pre_wave_head": "3c6d68d1f119",
+  "law": {
+    "additive": true,
+    "draft_only_mutate": true,
+    "live_dispatch": false,
+    "claims": "source_exists != test_passed != deployed != live",
+    "core_boot_order": [
+      "traefik",
+      "authentik-lqhe",
+      "globexdata-appstack",
+      "perplexica-xlet"
+    ]
+  }
+}
