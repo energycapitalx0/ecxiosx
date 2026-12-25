@@ -5,3 +5,4 @@ wave,ts,core_json_n,suite,all_core_up_live,all_core_up_reg,core_sha16,head
 4,2026-12-25T15:42:37Z,20,PASS,True,True,5b2681b5d6a4d9d6,3ad6bb562a9f
 5,2026-12-25T15:50:37Z,22,PASS,True,True,f6756a399f2a3ea6,5fa3467887ef
 6,2026-12-25T15:56:37Z,22,PASS,True,True,f6756a399f2a3ea6,3c6d68d1f119
+7,2026-12-25T16:04:37Z,22,PASS,True,True,f6756a399f2a3ea6,b3c90d6fe9a6
