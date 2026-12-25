@@ -1,0 +1,14 @@
+{
+  "object": "ACTIVE-OF-LOOPS ECXIOSX-OE longitudinal",
+  "job_script": "ecxiosx_oe_longitudinal.py",
+  "period_s": 360,
+  "period_bound": "360s \u00b1 60s (scheduler tick)",
+  "product": "Operating Environment",
+  "repo": "https://github.com/energycapitalx0/ecxiosx",
+  "branch": "master",
+  "workdir": "/opt/data/github-energycapitalx0/ecxiosx",
+  "dest": "oe/longitudinal-operating-environment/",
+  "latest_wave": 1,
+  "ts": "2026-12-25T15:24:33Z",
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}
