@@ -1,0 +1,4 @@
+"""ai.ecxi.thire_co_repo_core — observe-only CORE OE bind."""
+SERIES="ECXIOSX-ECXIBOT-CORE-OE-QTRUST-ECXIOSK-THIRE-CO-WIRE-20261225"
+STAGE="S7m"
+LIVE_DISPATCH=False

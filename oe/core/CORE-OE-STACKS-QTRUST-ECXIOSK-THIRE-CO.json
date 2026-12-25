@@ -1,0 +1,268 @@
+{
+  "object": "CORE-OE-STACKS",
+  "ts": "2026-12-25T15:46:06Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-QTRUST-ECXIOSK-THIRE-CO-WIRE-20261225",
+  "stage": "S7m",
+  "substrate_repo": "https://github.com/energycapitalx0/ecxiosx",
+  "sibling_substrates": [
+    "https://github.com/energycapitalx0/qtrust",
+    "https://github.com/energycapitalx0/ecxiosk",
+    "https://github.com/energycapitalx0/thire-co-"
+  ],
+  "substrates": [
+    {
+      "name": "qtrust",
+      "url": "https://github.com/energycapitalx0/qtrust",
+      "class": "security_trust_tooling",
+      "role": "QTrust unplug/install surface \u2014 observe/bind only; not command plane",
+      "branch": "main",
+      "head": "59eda601e3786a1f425ef220178ce4a01d202a7d",
+      "remote_head_pre": "59eda601e3786a1f425ef220178ce4a01d202a7d",
+      "markers_before": {
+        "README.md": {
+          "sha256": "c1fca8905924a956529f4649fa15784c75203fd8c5fbf9f8410642a9a40cdacf",
+          "bytes": 9538
+        },
+        "LICENSE": {
+          "sha256": "bd919d301d21a022541696f2042d61de62eaec0153c88885bc58b36266b07872",
+          "bytes": 1085
+        },
+        "SECURITY.md": {
+          "sha256": "ae5e71ff7f4c10109129dea222ad279096dbde99b0801075b7bb1198cd5b5dab",
+          "bytes": 1780
+        },
+        "pyproject.toml": {
+          "sha256": "a1449b881bc94e53410704df1f890fca83d7100f370f67d0aa08b662fe207497",
+          "bytes": 1354
+        },
+        "install.sh": {
+          "sha256": "efd090f32d641b523be0a21339bf67fe8ef4b8bf5f967cdf8a102fadaf513e7a",
+          "bytes": 552
+        }
+      },
+      "body_in_plane": false,
+      "doctrine_only": true,
+      "live_dispatch": false,
+      "series": "ECXIOSX-ECXIBOT-CORE-OE-QTRUST-ECXIOSK-THIRE-CO-WIRE-20261225",
+      "stage": "S7m",
+      "markers_after": {
+        "README.md": {
+          "status": "OK",
+          "sha256": "c1fca8905924a956529f4649fa15784c75203fd8c5fbf9f8410642a9a40cdacf"
+        },
+        "LICENSE": {
+          "status": "OK",
+          "sha256": "bd919d301d21a022541696f2042d61de62eaec0153c88885bc58b36266b07872"
+        },
+        "SECURITY.md": {
+          "status": "OK",
+          "sha256": "ae5e71ff7f4c10109129dea222ad279096dbde99b0801075b7bb1198cd5b5dab"
+        },
+        "pyproject.toml": {
+          "status": "OK",
+          "sha256": "a1449b881bc94e53410704df1f890fca83d7100f370f67d0aa08b662fe207497"
+        },
+        "install.sh": {
+          "status": "OK",
+          "sha256": "efd090f32d641b523be0a21339bf67fe8ef4b8bf5f967cdf8a102fadaf513e7a"
+        },
+        "_ok": true
+      },
+      "upstream_untouched": true
+    },
+    {
+      "name": "ecxiosk",
+      "url": "https://github.com/energycapitalx0/ecxiosk",
+      "class": "tool_os",
+      "role": "Kali-on-Linux knowledge / COLO notes \u2014 doctrine bind; no compose ownership",
+      "branch": "main",
+      "head": "0f50c9fd967ca542e36de6c8ef03f4fffe6a6950",
+      "remote_head_pre": "0f50c9fd967ca542e36de6c8ef03f4fffe6a6950",
+      "markers_before": {
+        "README.md": {
+          "sha256": "e8e75569faf9c3c22fb4ca720d7e7ff6cb5209e8dc03b0493b7392d83f65c13e",
+          "bytes": 699
+        },
+        "arch.sh": {
+          "sha256": "e5669e9f8ab74afe0c9a6820da9360d9cbde132e3c366742aa02b6d8f078715f",
+          "bytes": 1920
+        },
+        "ubuntu.sh": {
+          "sha256": "c768929952f3bb2c1c4a579deb80e10e9447144cfe9897ca64acfedbc2057e8e",
+          "bytes": 7930
+        },
+        "setup.sh": {
+          "sha256": "533f26880a52cab6d78fb792c2faf747841f0c514d4ac62e756778f8935dbc7f",
+          "bytes": 982
+        },
+        "kalitools.txt": {
+          "sha256": "316caec749a31ac79877889ed62011ec79f46c30bbbd1d2f9521a07e41e13296",
+          "bytes": 1837
+        }
+      },
+      "body_in_plane": false,
+      "doctrine_only": true,
+      "live_dispatch": false,
+      "series": "ECXIOSX-ECXIBOT-CORE-OE-QTRUST-ECXIOSK-THIRE-CO-WIRE-20261225",
+      "stage": "S7m",
+      "markers_after": {
+        "README.md": {
+          "status": "OK",
+          "sha256": "e8e75569faf9c3c22fb4ca720d7e7ff6cb5209e8dc03b0493b7392d83f65c13e"
+        },
+        "arch.sh": {
+          "status": "OK",
+          "sha256": "e5669e9f8ab74afe0c9a6820da9360d9cbde132e3c366742aa02b6d8f078715f"
+        },
+        "ubuntu.sh": {
+          "status": "OK",
+          "sha256": "c768929952f3bb2c1c4a579deb80e10e9447144cfe9897ca64acfedbc2057e8e"
+        },
+        "setup.sh": {
+          "status": "OK",
+          "sha256": "533f26880a52cab6d78fb792c2faf747841f0c514d4ac62e756778f8935dbc7f"
+        },
+        "kalitools.txt": {
+          "status": "OK",
+          "sha256": "316caec749a31ac79877889ed62011ec79f46c30bbbd1d2f9521a07e41e13296"
+        },
+        "_ok": true
+      },
+      "upstream_untouched": true
+    },
+    {
+      "name": "thire-co-",
+      "url": "https://github.com/energycapitalx0/thire-co-",
+      "class": "thire_co_monorepo",
+      "role": "thire-co monorepo knowledge peer \u2014 index/bind only; apps/packages bodies untouched",
+      "branch": "bundle-app-builder-skill-thr_sf9p6dymjp",
+      "head": "bc7b271c2a854cd2e1f6125857ba201779c346d3",
+      "remote_head_pre": "",
+      "markers_before": {
+        "README.md": {
+          "sha256": "708b859ec92e96eaf03574f861d42ebb8bb04da7895d86257519e29174bfcf0b",
+          "bytes": 9929
+        },
+        "LICENSE": {
+          "sha256": "d10816aa30183af920bdd789a81b16847bcf3e287e1b3419dd7d85f6e3e8e7b0",
+          "bytes": 1069
+        },
+        "package.json": {
+          "sha256": "7031cd9046721110f049776f43557583e3966fde8d1e019bb3ab2b8005d9354e",
+          "bytes": 4123
+        },
+        "pnpm-workspace.yaml": {
+          "sha256": "e0aeb608662c50690214a27302b4164e7f4f7c5c5ad11f390091596bf634f62e",
+          "bytes": 54
+        },
+        "AGENTS.md": {
+          "sha256": "abf340bd8ad42e303b5ce682b87ac74b8fde1381751a5e5f6c896a7ae751bfda",
+          "bytes": 8801
+        }
+      },
+      "body_in_plane": false,
+      "doctrine_only": true,
+      "live_dispatch": false,
+      "series": "ECXIOSX-ECXIBOT-CORE-OE-QTRUST-ECXIOSK-THIRE-CO-WIRE-20261225",
+      "stage": "S7m",
+      "markers_after": {
+        "README.md": {
+          "status": "OK",
+          "sha256": "708b859ec92e96eaf03574f861d42ebb8bb04da7895d86257519e29174bfcf0b"
+        },
+        "LICENSE": {
+          "status": "OK",
+          "sha256": "d10816aa30183af920bdd789a81b16847bcf3e287e1b3419dd7d85f6e3e8e7b0"
+        },
+        "package.json": {
+          "status": "OK",
+          "sha256": "7031cd9046721110f049776f43557583e3966fde8d1e019bb3ab2b8005d9354e"
+        },
+        "pnpm-workspace.yaml": {
+          "status": "OK",
+          "sha256": "e0aeb608662c50690214a27302b4164e7f4f7c5c5ad11f390091596bf634f62e"
+        },
+        "AGENTS.md": {
+          "status": "OK",
+          "sha256": "abf340bd8ad42e303b5ce682b87ac74b8fde1381751a5e5f6c896a7ae751bfda"
+        },
+        "_ok": true
+      },
+      "upstream_untouched": true
+    }
+  ],
+  "stacks": [
+    {
+      "id": "traefik",
+      "role": "edge_ingress_tls",
+      "tier": "edge",
+      "boot_order": 10,
+      "oe_class": "CORE",
+      "containers": [
+        "traefik-traefik-1"
+      ]
+    },
+    {
+      "id": "authentik-lqhe",
+      "role": "identity_sso",
+      "tier": "auth",
+      "boot_order": 20,
+      "oe_class": "CORE",
+      "containers": [
+        "authentik-lqhe-postgresql-1",
+        "authentik-lqhe-redis-1",
+        "authentik-lqhe-authentik-worker-1",
+        "authentik-lqhe-authentik-server-1"
+      ]
+    },
+    {
+      "id": "globexdata-appstack",
+      "role": "content_cms",
+      "tier": "apps",
+      "boot_order": 30,
+      "oe_class": "CORE",
+      "containers": [
+        "globexdata-appstack-db-1",
+        "globexdata-appstack-wp-1"
+      ]
+    },
+    {
+      "id": "perplexica-xlet",
+      "role": "research_rag_ui",
+      "tier": "apps",
+      "boot_order": 40,
+      "oe_class": "CORE",
+      "containers": [
+        "perplexica-xlet-tinyauth-1",
+        "perplexica-xlet-perplexica-1"
+      ],
+      "access_law": "tinyauth loopback-only; Traefik Host/forwardauth path"
+    }
+  ],
+  "boot_order": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "all_core_up": true,
+  "live_probe": {
+    "host": "bigbro",
+    "all_core_up": true,
+    "n_ps": 50,
+    "up": {
+      "traefik": true,
+      "authentik-lqhe": true,
+      "globexdata-appstack": true,
+      "perplexica-xlet": true
+    }
+  },
+  "draft_only_mutate": true,
+  "live_dispatch": false,
+  "law": "additive multi-substrate wire; upstream bodies hash-marked untouched; qtrust/ecxiosk/thire-co- are knowledge/tool peers not command authority; observe\u2192recommend\u2192approve\u2192execute",
+  "prior_planes": [
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-HANDBOOK-GUIDE-CONTINUE-S7L-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXIOSK-REPO-WIRE-20261225"
+  ],
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}
