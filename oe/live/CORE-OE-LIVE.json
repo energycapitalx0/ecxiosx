@@ -1,0 +1,269 @@
+{
+  "object": "CORE-OE-LIVE-PERPLEXICA-HERMES-WEBUI",
+  "ts": "2026-12-25T14:46:26Z",
+  "series": "ECXIOSX-ECXIBOT-CORE-OE-LIVE-PERPLEXICA-HERMES-WEBUI-WIRE-20261225",
+  "host_of_record": "BIGBRO",
+  "host_ip": "189.105.39.41",
+  "substrate_role": "live_runtime_evidence_wire \u2014 panel + docker probe of CORE + hermes-webui companion",
+  "law": "additive \u2014 extend CORE OE live endpoints; do not mutate Daylight upstream or panel; no secrets",
+  "panel_evidence": {
+    "source": "hostingervps int2 panel paste 2026-12-25",
+    "panel_url": "https://int2.hostingervps.com/5298/",
+    "containers_named": [
+      "perplexica-xlet-perplexica-1",
+      "perplexica-xlet-tinyauth-1",
+      "hermes-webui-ewej-hermes-agent-1",
+      "hermes-webui-ewej-hermes-webui-1",
+      "globexdata-appstack-db-1"
+    ]
+  },
+  "stacks": [
+    {
+      "id": "traefik",
+      "role": "edge_ingress_tls",
+      "tier": "edge",
+      "boot_order": 10,
+      "oe_class": "CORE",
+      "compose_project": "traefik",
+      "workdir": "/docker/traefik",
+      "containers": [
+        "traefik-traefik-1"
+      ],
+      "live_up": true
+    },
+    {
+      "id": "authentik-lqhe",
+      "role": "identity_sso",
+      "tier": "auth",
+      "boot_order": 20,
+      "oe_class": "CORE",
+      "compose_project": "authentik-lqhe",
+      "workdir": "/docker/authentik-lqhe",
+      "containers": [
+        "authentik-lqhe-postgresql-1",
+        "authentik-lqhe-redis-1",
+        "authentik-lqhe-authentik-worker-1",
+        "authentik-lqhe-authentik-server-1"
+      ],
+      "live_up": true,
+      "publish": "0.0.0.0:32770->9000/tcp"
+    },
+    {
+      "id": "globexdata-appstack",
+      "role": "content_cms",
+      "tier": "apps",
+      "boot_order": 30,
+      "oe_class": "CORE",
+      "compose_project": "globexdata-appstack",
+      "workdir": "/srv/globexdata-appstack",
+      "containers": [
+        "globexdata-appstack-db-1",
+        "globexdata-appstack-wp-1"
+      ],
+      "live_up": true,
+      "publish": "127.0.0.1:8090->80/tcp (wp)"
+    },
+    {
+      "id": "perplexica-xlet",
+      "role": "research_rag_ui",
+      "tier": "apps",
+      "boot_order": 40,
+      "oe_class": "CORE",
+      "compose_project": "perplexica-xlet",
+      "workdir": "/docker/perplexica-xlet",
+      "containers": [
+        "perplexica-xlet-tinyauth-1",
+        "perplexica-xlet-perplexica-1"
+      ],
+      "live_up": true,
+      "publish": "127.0.0.1:57964->3000/tcp (tinyauth only)",
+      "traefik_hosts": [
+        "perplexica-xlet-auth.srv2214006.hstgr.cloud"
+      ],
+      "panel_urls": [
+        "https://int2.hostingervps.com/5298/"
+      ]
+    },
+    {
+      "id": "hermes-webui-ewej",
+      "role": "ecxibot_operator_webui",
+      "tier": "companion",
+      "boot_order": 50,
+      "oe_class": "COMPANION_RUNTIME",
+      "compose_project": "hermes-webui-ewej",
+      "workdir": "/docker/hermes-webui-ewej",
+      "compose_file": "/docker/hermes-webui-ewej/docker-compose.yml",
+      "containers": [
+        "hermes-webui-ewej-hermes-webui-1",
+        "hermes-webui-ewej-hermes-agent-1"
+      ],
+      "live_up": true,
+      "publish": "0.0.0.0:32769->8787/tcp",
+      "traefik_hosts": [
+        "hermes-webui-ewej.srv2214006.hstgr.cloud"
+      ],
+      "note": "ECXIBOT/Hermes operator WebUI companion \u2014 not a CORE edge stack; required for seat HUD surface"
+    }
+  ],
+  "boot_order": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet",
+    "hermes-webui-ewej"
+  ],
+  "core_ids": [
+    "traefik",
+    "authentik-lqhe",
+    "globexdata-appstack",
+    "perplexica-xlet"
+  ],
+  "companion_ids": [
+    "hermes-webui-ewej"
+  ],
+  "all_core_up": true,
+  "companion_up": true,
+  "live_endpoints": [
+    {
+      "id": "perplexica-xlet-tinyauth",
+      "container": "perplexica-xlet-tinyauth-1",
+      "stack": "perplexica-xlet",
+      "oe_class": "CORE",
+      "bind": "127.0.0.1:57964->3000/tcp",
+      "public_host_port_direct": "http://189.105.39.41:57964/",
+      "public_host_port_direct_note": "FAIL expected \u2014 HostIp is 127.0.0.1 only (not 0.0.0.0)",
+      "loopback_url": "http://127.0.0.1:57964/",
+      "panel_url": "https://int2.hostingervps.com/5298/",
+      "traefik_host": "perplexica-xlet-auth.srv2214006.hstgr.cloud",
+      "forwardauth": "http://127.0.0.1:57964/api/auth/traefik",
+      "panel_cpu": "0%",
+      "panel_ram_mb": 9.29,
+      "panel_in_kb": 2.18,
+      "panel_out_bytes": 126
+    },
+    {
+      "id": "perplexica-xlet-perplexica",
+      "container": "perplexica-xlet-perplexica-1",
+      "stack": "perplexica-xlet",
+      "oe_class": "CORE",
+      "bind": "3000/tcp,8080/tcp (no host publish; behind tinyauth/traefik)",
+      "loopback_url": null,
+      "panel_cpu": "0%",
+      "panel_ram_mb": 280.2,
+      "panel_in_kb": 12.3,
+      "panel_out_kb": 2.95
+    },
+    {
+      "id": "globexdata-appstack-db",
+      "container": "globexdata-appstack-db-1",
+      "stack": "globexdata-appstack",
+      "oe_class": "CORE",
+      "bind": "3306/tcp internal",
+      "panel_cpu": "0%",
+      "panel_ram_mb": 83.63,
+      "panel_in_kb": 2.14,
+      "panel_out_bytes": 126
+    },
+    {
+      "id": "globexdata-appstack-wp",
+      "container": "globexdata-appstack-wp-1",
+      "stack": "globexdata-appstack",
+      "oe_class": "CORE",
+      "bind": "127.0.0.1:8090->80/tcp",
+      "loopback_url": "http://127.0.0.1:8090/"
+    },
+    {
+      "id": "hermes-webui-ewej-webui",
+      "container": "hermes-webui-ewej-hermes-webui-1",
+      "stack": "hermes-webui-ewej",
+      "oe_class": "COMPANION_RUNTIME",
+      "bind": "0.0.0.0:32769->8787/tcp",
+      "host_url": "http://189.105.39.41:32769/",
+      "loopback_url": "http://127.0.0.1:32769/",
+      "traefik_host": "hermes-webui-ewej.srv2214006.hstgr.cloud",
+      "panel_cpu": "0%",
+      "panel_ram_mb": 225.8,
+      "panel_in_kb": 50.59,
+      "panel_out_kb": 70.02,
+      "compose": "/docker/hermes-webui-ewej/docker-compose.yml"
+    },
+    {
+      "id": "hermes-webui-ewej-agent",
+      "container": "hermes-webui-ewej-hermes-agent-1",
+      "stack": "hermes-webui-ewej",
+      "oe_class": "COMPANION_RUNTIME",
+      "bind": "none published",
+      "panel_cpu": "1%",
+      "panel_ram_gb": 3.77,
+      "panel_in_gb": 11.64,
+      "panel_out_gb": 2.82,
+      "compose": "/docker/hermes-webui-ewej/docker-compose.yml"
+    }
+  ],
+  "live_probe": {
+    "host": "bigbro",
+    "rows": [
+      "traefik-traefik-1\tUp 11 hours\t",
+      "hermes-webui-ewej-hermes-webui-1\tUp 2 days (healthy)\t0.0.0.0:32769->8787/tcp, [::]:32769->8787/tcp",
+      "hermes-webui-ewej-hermes-agent-1\tUp 2 days\t",
+      "perplexica-xlet-perplexica-1\tUp 11 hours\t3000/tcp, 8080/tcp",
+      "perplexica-xlet-tinyauth-1\tUp 11 hours (healthy)\t127.0.0.1:57964->3000/tcp",
+      "globexdata-appstack-wp-1\tUp 11 hours\t127.0.0.1:8090->80/tcp",
+      "globexdata-appstack-db-1\tUp 11 hours\t3306/tcp",
+      "authentik-lqhe-authentik-server-1\tUp 11 hours (healthy)\t0.0.0.0:32770->9000/tcp, [::]:32770->9000/tcp",
+      "authentik-lqhe-authentik-worker-1\tUp 11 hours (healthy)\t",
+      "authentik-lqhe-postgresql-1\tUp 11 hours (healthy)\t5432/tcp",
+      "authentik-lqhe-redis-1\tUp 11 hours (healthy)\t6379/tcp"
+    ],
+    "checks": {
+      "tinyauth_loopback": 200,
+      "webui_32769": 200,
+      "globex_wp_8090": 200,
+      "authentik_32770": 200
+    },
+    "running": [
+      "authentik-lqhe-authentik-server-1",
+      "authentik-lqhe-authentik-worker-1",
+      "authentik-lqhe-postgresql-1",
+      "authentik-lqhe-redis-1",
+      "globexdata-appstack-db-1",
+      "globexdata-appstack-wp-1",
+      "hermes-webui-ewej-hermes-agent-1",
+      "hermes-webui-ewej-hermes-webui-1",
+      "perplexica-xlet-perplexica-1",
+      "perplexica-xlet-tinyauth-1",
+      "traefik-traefik-1"
+    ]
+  },
+  "external_probe": {
+    "int2_panel": {
+      "url": "https://int2.hostingervps.com/5298/",
+      "http_code": "200",
+      "rc": 0
+    },
+    "bigbro_57964_direct": {
+      "url": "http://189.105.39.41:57964/",
+      "http_code": "000",
+      "rc": 7
+    },
+    "bigbro_32769_direct": {
+      "url": "http://189.105.39.41:32769/",
+      "http_code": "302",
+      "rc": 0
+    }
+  },
+  "access_law": {
+    "perplexica_tinyauth_57964": "loopback-only on BIGBRO (127.0.0.1:57964); direct public :57964 MUST fail; use Traefik host or panel",
+    "hermes_webui_32769": "published 0.0.0.0:32769 \u2014 direct host port reachable; Traefik host hermes-webui-ewej.srv2214006.hstgr.cloud",
+    "int2_panel": "https://int2.hostingervps.com/5298/ is control-plane panel (HTTP 200), not the app origin"
+  },
+  "prior_planes": [
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXIOSX-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXIOSK-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXI-RUNBOOKS-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-GLM-REPO-WIRE-20261225",
+    "PRODUCTIZATION-ECXIOSX-ECXIBOT-CORE-OE-ECXI-HOWTO-REPO-WIRE-20261225"
+  ],
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+}

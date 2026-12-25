@@ -1,0 +1,54 @@
+# ECXIOSX-ECXIBOT-CORE-OE-LIVE-PERPLEXICA-HERMES-WEBUI-WIRE-20261225 — live CORE OE + hermes-webui companion external bind
+# generated 2026-12-25T14:46:26Z
+name: ecxiosx-core-oe-live
+x-ecxiosx:
+  role: live_runtime_core_oe_bind
+  core_stacks:
+    - traefik
+    - authentik-lqhe
+    - globexdata-appstack
+    - perplexica-xlet
+  companion_stacks:
+    - hermes-webui-ewej
+services:
+  core-oe-live-marker:
+    image: alpine:3.22
+    container_name: ecxiosx-core-oe-live-marker
+    restart: "no"
+    network_mode: host
+    labels:
+      ecxi.oe.core: "true"
+      ecxi.oe.live: "true"
+      ecxi.series: "ECXIOSX-ECXIBOT-CORE-OE-LIVE-PERPLEXICA-HERMES-WEBUI-WIRE-20261225"
+    command: ["/bin/sh","-c","echo CORE_OE_LIVE; sleep 1"]
+x-external_compose_projects:
+  traefik:
+    project: traefik
+    workdir: /docker/traefik
+    boot_order: 10
+    oe_class: CORE
+    role: edge_ingress_tls
+  authentik-lqhe:
+    project: authentik-lqhe
+    workdir: /docker/authentik-lqhe
+    boot_order: 20
+    oe_class: CORE
+    role: identity_sso
+  globexdata-appstack:
+    project: globexdata-appstack
+    workdir: /srv/globexdata-appstack
+    boot_order: 30
+    oe_class: CORE
+    role: content_cms
+  perplexica-xlet:
+    project: perplexica-xlet
+    workdir: /docker/perplexica-xlet
+    boot_order: 40
+    oe_class: CORE
+    role: research_rag_ui
+  hermes-webui-ewej:
+    project: hermes-webui-ewej
+    workdir: /docker/hermes-webui-ewej
+    boot_order: 50
+    oe_class: COMPANION_RUNTIME
+    role: ecxibot_operator_webui

@@ -100,18 +100,25 @@
   "all_core_up": true,
   "live_probe": {
     "host": "bigbro",
-    "lines": [
-      "traefik-traefik-1 Up 11 hours",
-      "perplexica-xlet-perplexica-1 Up 11 hours",
-      "perplexica-xlet-tinyauth-1 Up 11 hours (healthy)",
-      "globexdata-appstack-wp-1 Up 11 hours",
-      "globexdata-appstack-db-1 Up 11 hours",
-      "authentik-lqhe-authentik-server-1 Up 11 hours (healthy)",
-      "authentik-lqhe-authentik-worker-1 Up 11 hours (healthy)",
-      "authentik-lqhe-postgresql-1 Up 11 hours (healthy)",
-      "authentik-lqhe-redis-1 Up 11 hours (healthy)",
-      "globexdata-mirror Up 11 hours"
+    "rows": [
+      "traefik-traefik-1\tUp 11 hours\t",
+      "hermes-webui-ewej-hermes-webui-1\tUp 2 days (healthy)\t0.0.0.0:32769->8787/tcp, [::]:32769->8787/tcp",
+      "hermes-webui-ewej-hermes-agent-1\tUp 2 days\t",
+      "perplexica-xlet-perplexica-1\tUp 11 hours\t3000/tcp, 8080/tcp",
+      "perplexica-xlet-tinyauth-1\tUp 11 hours (healthy)\t127.0.0.1:57964->3000/tcp",
+      "globexdata-appstack-wp-1\tUp 11 hours\t127.0.0.1:8090->80/tcp",
+      "globexdata-appstack-db-1\tUp 11 hours\t3306/tcp",
+      "authentik-lqhe-authentik-server-1\tUp 11 hours (healthy)\t0.0.0.0:32770->9000/tcp, [::]:32770->9000/tcp",
+      "authentik-lqhe-authentik-worker-1\tUp 11 hours (healthy)\t",
+      "authentik-lqhe-postgresql-1\tUp 11 hours (healthy)\t5432/tcp",
+      "authentik-lqhe-redis-1\tUp 11 hours (healthy)\t6379/tcp"
     ],
+    "checks": {
+      "tinyauth_loopback": 200,
+      "webui_32769": 200,
+      "globex_wp_8090": 200,
+      "authentik_32770": 200
+    },
     "running": [
       "authentik-lqhe-authentik-server-1",
       "authentik-lqhe-authentik-worker-1",
@@ -119,7 +126,8 @@
       "authentik-lqhe-redis-1",
       "globexdata-appstack-db-1",
       "globexdata-appstack-wp-1",
-      "globexdata-mirror",
+      "hermes-webui-ewej-hermes-agent-1",
+      "hermes-webui-ewej-hermes-webui-1",
       "perplexica-xlet-perplexica-1",
       "perplexica-xlet-tinyauth-1",
       "traefik-traefik-1"
@@ -142,5 +150,34 @@
       "tests/test_core_oe_wire.py"
     ]
   },
-  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC"
+  "attribution": "POWERED BY ECXI \u00b7 MANAGED BY ENERGY CAPITAL LLC",
+  "live_refresh": {
+    "ts": "2026-12-25T14:46:26Z",
+    "series": "ECXIOSX-ECXIBOT-CORE-OE-LIVE-PERPLEXICA-HERMES-WEBUI-WIRE-20261225",
+    "companion_up": true,
+    "live_endpoints_ref": "oe/live/ENDPOINTS.json",
+    "external_probe": {
+      "int2_panel": {
+        "url": "https://int2.hostingervps.com/5298/",
+        "http_code": "200",
+        "rc": 0
+      },
+      "bigbro_57964_direct": {
+        "url": "http://189.105.39.41:57964/",
+        "http_code": "000",
+        "rc": 7
+      },
+      "bigbro_32769_direct": {
+        "url": "http://189.105.39.41:32769/",
+        "http_code": "302",
+        "rc": 0
+      }
+    },
+    "checks": {
+      "tinyauth_loopback": 200,
+      "webui_32769": 200,
+      "globex_wp_8090": 200,
+      "authentik_32770": 200
+    }
+  }
 }
